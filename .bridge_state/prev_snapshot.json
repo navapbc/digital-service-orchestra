@@ -84633,110 +84633,6 @@
               {
                 "content": [
                   {
-                    "text": "EXTERNAL FRAMING \u2014 Fowler/B\u00f6ckeler \"Harness Engineering for Coding Agents\" (martinfowler.com/articles/harness-engineering.html, reviewed 2026-06-01)\n\nThis epic is the project's primary BEHAVIOUR-HARNESS sensor in the article's taxonomy (Agent = Model + Harness; guides=feedforward, sensors=feedback). Three load-bearing implications:\n\n1. STRATEGIC JUSTIFICATION for north-star/P0. The article names the behaviour harness (functional correctness) as the least-mature, hardest harness category, and pins the root cause precisely: current AI-coding pipelines 'put a lot of faith into AI-generated tests \u2014 that's not good enough yet.' DSO's correctness story rests on agent-authored RED tests + completion-verifier with NO computational ground-truth that a passing test would fail if behaviour broke. Mutation testing IS that missing computational sensor. The article independently arrives at this epic's thesis (its 'Context' section), and explicitly cites the 'resurgence of mutation and structural testing as computational feedback sensors' as current best practice. External corroboration that this is the right P0 bet.\n\n2. COMPUTATIONAL vs INFERENTIAL \u2014 placement is validated. The article distinguishes cheap deterministic sensors from expensive probabilistic LLM ones, and says inferential sensors (our code-reviewer-test-quality change-detector check) are 'expensive and probabilistic.' Mutation testing is the COMPUTATIONAL backstop that gives that inferential sensor empirical ground truth. They are complementary, not redundant: test-quality-gate catches obvious change-detectors pre-commit (cheap, left); mutation testing proves catch-power post-integration (the article's 'keep quality left' cost/speed distribution \u2014 slow sensors belong in the post-integration pipeline, exactly where SC2/SC3 place this as a non-blocking CI job). No re-scoping needed; this records WHY the architecture matches external best practice.\n\n3. SILENT-SENSOR CAUTION \u2014 sharpens SC4. The article flags an open problem directly relevant here: 'interpreting silent sensors \u2014 do they indicate quality or inadequate detection?' For mutation testing this is the high-kill-rate trap: a 95% kill rate can mean strong tests OR weak/few mutants. The epic already partially guards this (mutants_generated as a DISTINCT field; SC4 self-reflection prompt about non-test-PR windows). The article reinforces that mutant-generation ADEQUACY \u2014 not just kill rate \u2014 must be visible to the maintainer at threshold-setting time (SC4) and at enforcement (SC5). Consider surfacing low-mutant-count / narrow-operator-coverage as its own annotation so a 'silent' high score isn't misread as catch-power. No SC rewrite required; treat as a preplanning consideration for the SC4 reference table and SC5 enforcement gate.\n\n4. STEERING LOOP \u2014 already designed in. The article's 'steering loop' (human iterates on the harness when sensors reveal recurring issues) is exactly this epic's indirect feedback path: surviving-mutant breach -> auto-bug -> /dso:fix-bug -> 69e8 negative-example graduation into test-writing prompts. Worth naming explicitly as the steering-loop instance it is.\n\nNo scope change proposed. Logged for preplanning context and to anchor the epic to external best-practice framing.\n\n<!-- dso:reconciler-echo -->",
-                    "type": "text"
-                  }
-                ],
-                "type": "paragraph"
-              }
-            ],
-            "type": "doc",
-            "version": 1
-          },
-          "created": "2026-06-04T18:07:03.340-0500",
-          "id": "254926",
-          "jsdPublic": true,
-          "self": "https://navasage.atlassian.net/rest/api/3/issue/4569846/comment/254926",
-          "updateAuthor": {
-            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "accountType": "atlassian",
-            "active": true,
-            "avatarUrls": {
-              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
-              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
-              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
-              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
-            },
-            "displayName": "Joe Oakhart",
-            "emailAddress": "joeoakhart@navapbc.com",
-            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "timeZone": "America/Los_Angeles"
-          },
-          "updated": "2026-06-04T18:07:03.340-0500"
-        },
-        {
-          "author": {
-            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "accountType": "atlassian",
-            "active": true,
-            "avatarUrls": {
-              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
-              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
-              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
-              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
-            },
-            "displayName": "Joe Oakhart",
-            "emailAddress": "joeoakhart@navapbc.com",
-            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "timeZone": "America/Los_Angeles"
-          },
-          "body": {
-            "content": [
-              {
-                "content": [
-                  {
-                    "text": "Adversarial review: 5 findings, 5 accepted. Full exchange: /tmp/workflow-plugin-405e6ad9974f9130/adversarial-review-411b.json\n\n<!-- dso:reconciler-echo -->",
-                    "type": "text"
-                  }
-                ],
-                "type": "paragraph"
-              }
-            ],
-            "type": "doc",
-            "version": 1
-          },
-          "created": "2026-06-04T18:07:03.809-0500",
-          "id": "254927",
-          "jsdPublic": true,
-          "self": "https://navasage.atlassian.net/rest/api/3/issue/4569846/comment/254927",
-          "updateAuthor": {
-            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "accountType": "atlassian",
-            "active": true,
-            "avatarUrls": {
-              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
-              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
-              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
-              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
-            },
-            "displayName": "Joe Oakhart",
-            "emailAddress": "joeoakhart@navapbc.com",
-            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "timeZone": "America/Los_Angeles"
-          },
-          "updated": "2026-06-04T18:07:03.809-0500"
-        },
-        {
-          "author": {
-            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "accountType": "atlassian",
-            "active": true,
-            "avatarUrls": {
-              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
-              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
-              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
-              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
-            },
-            "displayName": "Joe Oakhart",
-            "emailAddress": "joeoakhart@navapbc.com",
-            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
-            "timeZone": "America/Los_Angeles"
-          },
-          "body": {
-            "content": [
-              {
-                "content": [
-                  {
                     "text": "SC coverage audit (red team): 9 fully covered, 2 partial (sc-5, sc-9), 0 uncovered, 0 out-of-scope. Full summary in adversarial review artifact.\n\n<!-- dso:reconciler-echo -->",
                     "type": "text"
                   }
@@ -85651,12 +85547,116 @@
             "timeZone": "America/Los_Angeles"
           },
           "updated": "2026-12-18T08:26:47.697-0600"
+        },
+        {
+          "author": {
+            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "accountType": "atlassian",
+            "active": true,
+            "avatarUrls": {
+              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
+              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
+              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
+              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
+            },
+            "displayName": "Joe Oakhart",
+            "emailAddress": "joeoakhart@navapbc.com",
+            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "timeZone": "America/Los_Angeles"
+          },
+          "body": {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "CLOSURE_CHECKS_CLASSIFIER_AUDIT: {\n  \"schema_version\": 1,\n  \"migration_run_id\": \"e6acf649-b95a-42ad-a464-eae802554253\",\n  \"snapshot_timestamp\": \"2026-05-21T03:19:34Z\",\n  \"ticket_id\": \"411b-a047-18de-4516\",\n  \"items\": [\n    {\n      \"original_text\": \"WHAT \\u2014 one sentence on what mutation testing caught\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"uncertain\",\n        \"ranking\": 2,\n        \"rationale\": \"ambiguous whether this describes a durable testing capability or a one-time discovery of what the testing revealed\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    },\n    {\n      \"original_text\": \"THRESHOLD \\u2014 specific threshold that fired plus current kill rate\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"uncertain\",\n        \"ranking\": 2,\n        \"rationale\": \"ambiguous whether this describes a durable monitoring configuration (end-state) or a one-time incident response task (transitional)\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    },\n    {\n      \"original_text\": \"CONTEXT \\u2014 link to behavioral-testing-standard.md Tier-3 rationale and 411b epic for background\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"transitional\",\n        \"ranking\": 4,\n        \"rationale\": \"linking documentation is a one-time task completion action, not an ongoing system property\"\n      },\n      \"user_decision\": \"reject\",\n      \"post_migration_section\": \"SC\"\n    },\n    {\n      \"original_text\": \"NEXT_STEP \\u2014 instructs investigating agent: investigate surviving mutants; do NOT adjust the threshold\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"transitional\",\n        \"ranking\": 4,\n        \"rationale\": \"This is a directive for a one-time investigation task, not a durable property of the system\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    }\n  ]\n}\n\n<!-- dso:reconciler-echo -->",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "doc",
+            "version": 1
+          },
+          "created": "2026-12-18T08:45:50.711-0600",
+          "id": "1010053",
+          "jsdPublic": true,
+          "self": "https://navasage.atlassian.net/rest/api/3/issue/4569846/comment/1010053",
+          "updateAuthor": {
+            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "accountType": "atlassian",
+            "active": true,
+            "avatarUrls": {
+              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
+              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
+              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
+              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
+            },
+            "displayName": "Joe Oakhart",
+            "emailAddress": "joeoakhart@navapbc.com",
+            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "timeZone": "America/Los_Angeles"
+          },
+          "updated": "2026-12-18T08:45:50.711-0600"
+        },
+        {
+          "author": {
+            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "accountType": "atlassian",
+            "active": true,
+            "avatarUrls": {
+              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
+              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
+              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
+              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
+            },
+            "displayName": "Joe Oakhart",
+            "emailAddress": "joeoakhart@navapbc.com",
+            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "timeZone": "America/Los_Angeles"
+          },
+          "body": {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "CLOSURE_CHECKS_CLASSIFIER_AUDIT: {\n  \"schema_version\": 1,\n  \"migration_run_id\": \"ccd7b51c-6e50-4e6d-ad9b-1bfbae5c705c\",\n  \"snapshot_timestamp\": \"2026-05-21T04:18:37Z\",\n  \"ticket_id\": \"411b-a047-18de-4516\",\n  \"items\": [\n    {\n      \"original_text\": \"WHAT \\u2014 one sentence on what mutation testing caught\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"uncertain\",\n        \"ranking\": 2,\n        \"rationale\": \"ambiguous whether this describes a durable testing capability or a one-time discovery of what the testing revealed\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    },\n    {\n      \"original_text\": \"THRESHOLD \\u2014 specific threshold that fired plus current kill rate\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"uncertain\",\n        \"ranking\": 2,\n        \"rationale\": \"ambiguous whether this describes a durable monitoring configuration (end-state) or a one-time incident response task (transitional)\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    },\n    {\n      \"original_text\": \"CONTEXT \\u2014 link to behavioral-testing-standard.md Tier-3 rationale and 411b epic for background\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"transitional\",\n        \"ranking\": 4,\n        \"rationale\": \"linking documentation is a one-time task completion action, not an ongoing system property\"\n      },\n      \"user_decision\": \"reject\",\n      \"post_migration_section\": \"SC\"\n    },\n    {\n      \"original_text\": \"NEXT_STEP \\u2014 instructs investigating agent: investigate surviving mutants; do NOT adjust the threshold\",\n      \"original_section\": \"SC\",\n      \"classification\": {\n        \"label\": \"transitional\",\n        \"ranking\": 4,\n        \"rationale\": \"This is a directive for a one-time investigation task, not a durable property of the system\"\n      },\n      \"user_decision\": \"accept\",\n      \"post_migration_section\": \"CC\"\n    }\n  ]\n}\n\n<!-- dso:reconciler-echo -->",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "doc",
+            "version": 1
+          },
+          "created": "2026-12-18T08:45:51.757-0600",
+          "id": "1010054",
+          "jsdPublic": true,
+          "self": "https://navasage.atlassian.net/rest/api/3/issue/4569846/comment/1010054",
+          "updateAuthor": {
+            "accountId": "712020:6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "accountType": "atlassian",
+            "active": true,
+            "avatarUrls": {
+              "16x16": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/16",
+              "24x24": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/24",
+              "32x32": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/32",
+              "48x48": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:6471376f-4e5e-4ed2-8c05-330827bc387e/c9f3f52f-0a2a-4dd9-a376-afc5dff5b245/48"
+            },
+            "displayName": "Joe Oakhart",
+            "emailAddress": "joeoakhart@navapbc.com",
+            "self": "https://navasage.atlassian.net/rest/api/3/user?accountId=712020%3A6471376f-4e5e-4ed2-8c05-330827bc387e",
+            "timeZone": "America/Los_Angeles"
+          },
+          "updated": "2026-12-18T08:45:51.757-0600"
         }
       ],
       "maxResults": 20,
       "self": "https://navasage.atlassian.net/rest/api/3/issue/4569846/comment",
-      "startAt": 925,
-      "total": 945
+      "startAt": 927,
+      "total": 947
     },
     "description": {
       "content": [
